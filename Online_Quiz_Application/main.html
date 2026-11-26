@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Quiz Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+            margin: 0;
+            padding: 0;
+            color: #1e293b;
+        }
+
+        .quiz-container {
+            width: 90%;
+            max-width: 600px;
+            box-sizing: border-box;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px #00000020;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+        }
+
+        .header p {
+            margin: 0;
+        }
+
+        .info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .badge {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        #timer.warning {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .question {
+            background-color: #f8fafc;
+            border-left: 4px solid #7c3aed;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question h3 {
+            margin: 0 0 12px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        label:hover {
+            background-color: #ede9fe;
+        }
+
+        input[type="radio"] {
+            accent-color: #7c3aed;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        button:disabled {
+            background-color: #94a3b8;
+            cursor: default;
+        }
+
+        #restartButton {
+            background-color: #7c3aed;
+            margin-top: 15px;
+        }
+
+        #restartButton:hover {
+            background-color: #6d28d9;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1.7;
+        }
+
+        .note {
+            text-align: center;
+            color: #475569;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <div class="header">
+        <h1>Web Development Quiz</h1>
+        <p>Test your HTML, CSS and JavaScript knowledge!</p>
+    </div>
+
+    <div class="info">
+        <div class="badge" id="progress">Answered: 0 / 5</div>
+        <div class="badge" id="timer" role="timer">Time: 60s</div>
+    </div>
+
+    <p class="note">
+        Answer all 5 questions. Score 40% or more to pass.
+        The timer starts when the page opens.
+    </p>
+
+    <form id="quizForm">
+        <div class="question">
+            <h3>1. Which language creates the structure of a webpage?</h3>
+
+            <label>
+                <input type="radio" name="q1" value="HTML">
+                HTML
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="CSS">
+                CSS
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="JavaScript">
+                JavaScript
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>2. Which language is used to style a webpage?</h3>
+
+            <label>
+                <input type="radio" name="q2" value="HTML">
+                HTML
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="CSS">
+                CSS
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="JavaScript">
+                JavaScript
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>3. Which language adds interactivity to a webpage?</h3>
+
+            <label>
+                <input type="radio" name="q3" value="HTML">
+                HTML
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="CSS">
+                CSS
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="JavaScript">
+                JavaScript
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>4. Which tag creates a hyperlink?</h3>
+
+            <label>
+                <input type="radio" name="q4" value="a">
+                &lt;a&gt;
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="p">
+                &lt;p&gt;
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="h1">
+                &lt;h1&gt;
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>5. Which CSS property changes the background color?</h3>
+
+            <label>
+                <input type="radio" name="q5" value="color">
+                color
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="background-color">
+                background-color
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="font-size">
+                font-size
+            </label>
+        </div>
+
+        <button type="submit" id="submitButton">Submit Quiz</button>
+    </form>
+
+    <div id="result" role="status" aria-live="polite"></div>
+
+    <button type="button" id="restartButton" hidden>
+        Try Again
+    </button>
+
+</div>
+
+<script>
+    let quizForm = document.getElementById("quizForm");
+    let result = document.getElementById("result");
+    let timer = document.getElementById("timer");
+    let progress = document.getElementById("progress");
+    let submitButton = document.getElementById("submitButton");
+    let restartButton = document.getElementById("restartButton");
+
+    let correctAnswers = [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "a",
+        "background-color"
+    ];
+
+    let timeLeft = 60;
+    let endTime;
+    let timerInterval;
+    let quizFinished = false;
+
+    function startTimer()
+    {
+        endTime = Date.now() + 60000;
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 250);
+    }
+
+    function updateTimer()
+    {
+        timeLeft = Math.max(
+            0,
+            Math.ceil((endTime - Date.now()) / 1000)
+        );
+
+        timer.textContent = "Time: " + timeLeft + "s";
+        timer.classList.toggle("warning", timeLeft <= 10);
+
+        if (timeLeft === 0)
+        {
+            checkQuiz(true);
+        }
+    }
+
+    quizForm.addEventListener("change", function()
+    {
+        let answered = quizForm.querySelectorAll(
+            'input[type="radio"]:checked'
+        ).length;
+
+        progress.textContent = "Answered: " + answered + " / 5";
+        result.textContent = "";
+    });
+
+    quizForm.addEventListener("submit", function(event)
+    {
+        event.preventDefault();
+
+        if (Date.now() >= endTime)
+            checkQuiz(true);
+        else
+            checkQuiz(false);
+    });
+
+    function checkQuiz(timeUp)
+    {
+        if (quizFinished)
+            return;
+
+        let answered = quizForm.querySelectorAll(
+            'input[type="radio"]:checked'
+        ).length;
+
+        if (!timeUp && answered < 5)
+        {
+            result.style.color = "#b91c1c";
+            result.textContent = "Please answer all five questions.";
+            return;
+        }
+
+        quizFinished = true;
+        clearInterval(timerInterval);
+
+        let score = 0;
+
+        for (let i = 0; i < correctAnswers.length; i++)
+        {
+            let answer = quizForm.querySelector(
+                'input[name="q' + (i + 1) + '"]:checked'
+            );
+
+            if (answer && answer.value === correctAnswers[i])
+                score++;
+        }
+
+        let percentage = (score / 5) * 100;
+        let resultText;
+
+        if (percentage >= 40)
+        {
+            resultText = "PASS";
+            result.style.color = "#15803d";
+        }
+        else
+        {
+            resultText = "FAIL";
+            result.style.color = "#b91c1c";
+        }
+
+        let message = "";
+
+        if (timeUp)
+        {
+            timer.textContent = "Time: 0s";
+            message = "Time is up! Unanswered questions score 0.<br>";
+        }
+
+        result.innerHTML =
+            message +
+            "Score: " + score + " / 5<br>" +
+            "Percentage: " + percentage + "%<br>" +
+            "Result: " + resultText;
+
+        let options = quizForm.querySelectorAll('input[type="radio"]');
+
+        for (let i = 0; i < options.length; i++)
+        {
+            options[i].disabled = true;
+        }
+
+        submitButton.disabled = true;
+        restartButton.hidden = false;
+    }
+
+    restartButton.addEventListener("click", function()
+    {
+        quizForm.reset();
+
+        let options = quizForm.querySelectorAll('input[type="radio"]');
+
+        for (let i = 0; i < options.length; i++)
+        {
+            options[i].disabled = false;
+        }
+
+        quizFinished = false;
+        result.textContent = "";
+        progress.textContent = "Answered: 0 / 5";
+        submitButton.disabled = false;
+        restartButton.hidden = true;
+
+        startTimer();
+        window.scrollTo(0, 0);
+    });
+
+    startTimer();
+</script>
+
+</body>
+</html>

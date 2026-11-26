@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Result Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+            color: #1e293b;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px #00000020;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 25px 15px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        .header p {
+            margin: 0;
+        }
+
+        h2 {
+            color: #4338ca;
+            font-size: 20px;
+            margin-top: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #94a3b8;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid #7c3aed;
+            outline-offset: 2px;
+        }
+
+        .note {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #calculateBtn {
+            background-color: #2563eb;
+        }
+
+        #calculateBtn:hover {
+            background-color: #1d4ed8;
+        }
+
+        #resetBtn {
+            background-color: #64748b;
+        }
+
+        #resetBtn:hover {
+            background-color: #475569;
+        }
+
+        #error {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        #result h2 {
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        th {
+            background-color: #ede9fe;
+            color: #4338ca;
+        }
+
+        .pass {
+            color: #166534;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        .progress-track {
+            height: 12px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0;
+        }
+
+        #status {
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        #status.pass {
+            background-color: #dcfce7;
+        }
+
+        #status.fail {
+            background-color: #fee2e2;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Student Result Management</h1>
+        <p>Calculate marks, percentage and grade</p>
+    </div>
+
+    <form id="resultForm">
+        <h2>Student Details</h2>
+
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName"
+               placeholder="Enter student name" required>
+
+        <label for="rollNumber">Roll Number</label>
+        <input type="text" id="rollNumber"
+               placeholder="Enter roll number" required>
+
+        <h2>Subject Marks</h2>
+
+        <p class="note">
+            Enter marks out of 100. Minimum passing marks:
+            40 in every subject. Whole-number marks only.
+        </p>
+
+        <label for="maths">Mathematics</label>
+        <input type="number" id="maths"
+               min="0" max="100" step="1" required>
+
+        <label for="computer">Computer Science</label>
+        <input type="number" id="computer"
+               min="0" max="100" step="1" required>
+
+        <label for="english">English</label>
+        <input type="number" id="english"
+               min="0" max="100" step="1" required>
+
+        <label for="physics">Physics</label>
+        <input type="number" id="physics"
+               min="0" max="100" step="1" required>
+
+        <label for="cprogramming">C Programming</label>
+        <input type="number" id="cprogramming"
+               min="0" max="100" step="1" required>
+
+        <div class="buttons">
+            <button type="submit" id="calculateBtn">
+                Calculate Result
+            </button>
+
+            <button type="reset" id="resetBtn">
+                Reset
+            </button>
+        </div>
+    </form>
+
+    <p id="error" role="alert"></p>
+
+    <div id="result" hidden>
+        <h2>Student Report Card</h2>
+
+        <p><b>Name:</b> <span id="displayName"></span></p>
+        <p><b>Roll Number:</b> <span id="displayRoll"></span></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Marks</th>
+                    <th scope="col">Result</th>
+                </tr>
+            </thead>
+
+            <tbody id="subjectResults"></tbody>
+        </table>
+
+        <p><b>Total Marks:</b> <span id="totalMarks"></span> / 500</p>
+        <p><b>Percentage:</b> <span id="percentage"></span>%</p>
+        <p><b>Overall Grade:</b> <span id="grade"></span></p>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="status" role="status"></p>
+    </div>
+
+</div>
+
+<script>
+    let form = document.getElementById("resultForm");
+    let resultBox = document.getElementById("result");
+    let errorBox = document.getElementById("error");
+
+    let subjectIds = [
+        "maths",
+        "computer",
+        "english",
+        "physics",
+        "cprogramming"
+    ];
+
+    let subjectNames = [
+        "Mathematics",
+        "Computer Science",
+        "English",
+        "Physics",
+        "C Programming"
+    ];
+
+    form.addEventListener("submit", function(event)
+    {
+        event.preventDefault();
+        calculateResult();
+    });
+
+    form.addEventListener("input", function()
+    {
+        resultBox.hidden = true;
+        errorBox.textContent = "";
+    });
+
+    form.addEventListener("reset", function()
+    {
+        resultBox.hidden = true;
+        errorBox.textContent = "";
+    });
+
+    function calculateResult()
+    {
+        resultBox.hidden = true;
+        errorBox.textContent = "";
+
+        let name = document.getElementById("studentName").value.trim();
+        let roll = document.getElementById("rollNumber").value.trim();
+
+        if (name === "" || roll === "")
+        {
+            errorBox.textContent =
+                "Please enter a valid student name and roll number.";
+            return;
+        }
+
+        let marks = [];
+        let total = 0;
+        let passed = true;
+
+        for (let i = 0; i < subjectIds.length; i++)
+        {
+            let input = document.getElementById(subjectIds[i]);
+            let mark = input.valueAsNumber;
+
+            if (input.value === "" ||
+                !Number.isInteger(mark) ||
+                mark < 0 || mark > 100)
+            {
+                errorBox.textContent =
+                    "Enter whole-number marks between 0 and 100 for every subject.";
+
+                input.focus();
+                return;
+            }
+
+            marks.push(mark);
+            total += mark;
+
+            if (mark < 40)
+                passed = false;
+        }
+
+        let percentage = total / 5;
+        let grade;
+
+        if (!passed)
+            grade = "F";
+        else if (percentage >= 90)
+            grade = "A+";
+        else if (percentage >= 80)
+            grade = "A";
+        else if (percentage >= 70)
+            grade = "B";
+        else if (percentage >= 60)
+            grade = "C";
+        else if (percentage >= 50)
+            grade = "D";
+        else
+            grade = "E";
+
+        document.getElementById("displayName").textContent = name;
+        document.getElementById("displayRoll").textContent = roll;
+        document.getElementById("totalMarks").textContent = total;
+
+        document.getElementById("percentage").textContent =
+            percentage.toFixed(2);
+
+        document.getElementById("grade").textContent = grade;
+
+        let subjectResults = document.getElementById("subjectResults");
+        subjectResults.textContent = "";
+
+        for (let i = 0; i < marks.length; i++)
+        {
+            let row = subjectResults.insertRow();
+
+            row.insertCell().textContent = subjectNames[i];
+            row.insertCell().textContent = marks[i] + " / 100";
+
+            let subjectStatus = row.insertCell();
+
+            if (marks[i] >= 40)
+            {
+                subjectStatus.textContent = "PASS";
+                subjectStatus.className = "pass";
+            }
+            else
+            {
+                subjectStatus.textContent = "FAIL";
+                subjectStatus.className = "fail";
+            }
+        }
+
+        let status = document.getElementById("status");
+        let progressBar = document.getElementById("progressBar");
+
+        progressBar.style.width = percentage + "%";
+
+        if (passed)
+        {
+            status.textContent = "PASS — All subjects cleared!";
+            status.className = "pass";
+            progressBar.style.backgroundColor = "#16a34a";
+        }
+        else
+        {
+            status.textContent =
+                "FAIL — Below 40 marks in one or more subjects.";
+            status.className = "fail";
+            progressBar.style.backgroundColor = "#dc2626";
+        }
+
+        resultBox.hidden = false;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tic-Tac-Toe Game</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+            color: #1e293b;
+            text-align: center;
+            margin: 0;
+            padding: 25px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            margin: 15px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px #00000020;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .scoreboard {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .score {
+            flex: 1;
+            background-color: #f1f5f9;
+            padding: 12px 5px;
+            border-radius: 10px;
+        }
+
+        .score strong {
+            display: block;
+            font-size: 24px;
+            margin-top: 8px;
+        }
+
+        .x-color {
+            color: #2563eb;
+        }
+
+        .o-color {
+            color: #7c3aed;
+        }
+
+        #turn {
+            font-size: 20px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .board {
+            width: 100%;
+            max-width: 330px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .cell {
+            width: 100%;
+            aspect-ratio: 1;
+            padding: 0;
+            font-size: clamp(28px, 10vw, 46px);
+            font-weight: bold;
+            background-color: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .cell:hover:not(:disabled) {
+            background-color: #ede9fe;
+            border-color: #7c3aed;
+        }
+
+        .cell:disabled {
+            opacity: 1;
+            cursor: default;
+        }
+
+        .cell.winner {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #166534;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 3px;
+        }
+
+        #message {
+            font-size: 20px;
+            font-weight: bold;
+            min-height: 28px;
+            margin: 20px 0;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .control {
+            flex: 1;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #nextButton {
+            background-color: #2563eb;
+        }
+
+        #nextButton:hover {
+            background-color: #1d4ed8;
+        }
+
+        #resetButton {
+            background-color: #64748b;
+        }
+
+        #resetButton:hover {
+            background-color: #475569;
+        }
+
+        .note {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Tic-Tac-Toe</h1>
+        <p>Two players. Three in a row. One winner!</p>
+    </div>
+
+    <div class="scoreboard" aria-label="Scoreboard">
+        <div class="score x-color">
+            Player X
+            <strong id="xScore">0</strong>
+        </div>
+
+        <div class="score">
+            Draws
+            <strong id="drawScore">0</strong>
+        </div>
+
+        <div class="score o-color">
+            Player O
+            <strong id="oScore">0</strong>
+        </div>
+    </div>
+
+    <div id="turn" class="x-color" role="status">
+        Player X's Turn
+    </div>
+
+    <div class="board" role="group" aria-label="Game board">
+        <button type="button" class="cell"
+                aria-label="Cell 1, empty" onclick="makeMove(0)"></button>
+        <button type="button" class="cell"
+                aria-label="Cell 2, empty" onclick="makeMove(1)"></button>
+        <button type="button" class="cell"
+                aria-label="Cell 3, empty" onclick="makeMove(2)"></button>
+
+        <button type="button" class="cell"
+                aria-label="Cell 4, empty" onclick="makeMove(3)"></button>
+        <button type="button" class="cell"
+                aria-label="Cell 5, empty" onclick="makeMove(4)"></button>
+        <button type="button" class="cell"
+                aria-label="Cell 6, empty" onclick="makeMove(5)"></button>
+
+        <button type="button" class="cell"
+                aria-label="Cell 7, empty" onclick="makeMove(6)"></button>
+        <button type="button" class="cell"
+                aria-label="Cell 8, empty" onclick="makeMove(7)"></button>
+        <button type="button" class="cell"
+                aria-label="Cell 9, empty" onclick="makeMove(8)"></button>
+    </div>
+
+    <div id="message" role="status"></div>
+
+    <div class="buttons">
+        <button type="button" class="control" id="nextButton"
+                onclick="resetGame()">
+            New Round
+        </button>
+
+        <button type="button" class="control" id="resetButton"
+                onclick="resetScores()">
+            Reset All
+        </button>
+    </div>
+
+    <p class="note">
+        X starts each round. New Round clears the board.
+        Reset All clears the board and scores.
+        Scores last until the page is refreshed.
+    </p>
+
+</div>
+
+<script>
+    let board = ["", "", "", "", "", "", "", "", ""];
+    let currentPlayer = "X";
+    let gameOver = false;
+
+    let xWins = 0;
+    let oWins = 0;
+    let draws = 0;
+
+    let cells = document.getElementsByClassName("cell");
+    let turn = document.getElementById("turn");
+    let message = document.getElementById("message");
+
+    let winningPatterns = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6]
+    ];
+
+    function makeMove(position)
+    {
+        if (gameOver || board[position] !== "")
+            return;
+
+        board[position] = currentPlayer;
+
+        cells[position].textContent = currentPlayer;
+        cells[position].disabled = true;
+
+        cells[position].setAttribute(
+            "aria-label",
+            "Cell " + (position + 1) + ", " + currentPlayer
+        );
+
+        if (currentPlayer === "X")
+            cells[position].classList.add("x-color");
+        else
+            cells[position].classList.add("o-color");
+
+        if (checkWinner())
+        {
+            message.textContent = "Player " + currentPlayer + " Wins!";
+            message.style.color = "#166534";
+
+            if (currentPlayer === "X")
+                xWins++;
+            else
+                oWins++;
+
+            finishGame();
+            return;
+        }
+
+        if (board.indexOf("") === -1)
+        {
+            message.textContent = "It's a Draw!";
+            message.style.color = "#475569";
+            draws++;
+
+            finishGame();
+            return;
+        }
+
+        if (currentPlayer === "X")
+            currentPlayer = "O";
+        else
+            currentPlayer = "X";
+
+        turn.textContent = "Player " + currentPlayer + "'s Turn";
+
+        if (currentPlayer === "X")
+            turn.className = "x-color";
+        else
+            turn.className = "o-color";
+    }
+
+    function checkWinner()
+    {
+        for (let i = 0; i < winningPatterns.length; i++)
+        {
+            let a = winningPatterns[i][0];
+            let b = winningPatterns[i][1];
+            let c = winningPatterns[i][2];
+
+            if (board[a] !== "" &&
+                board[a] === board[b] &&
+                board[b] === board[c])
+            {
+                cells[a].classList.add("winner");
+                cells[b].classList.add("winner");
+                cells[c].classList.add("winner");
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    function finishGame()
+    {
+        gameOver = true;
+        turn.textContent = "Round Finished";
+        turn.className = "";
+
+        for (let i = 0; i < cells.length; i++)
+        {
+            cells[i].disabled = true;
+        }
+
+        updateScores();
+    }
+
+    function updateScores()
+    {
+        document.getElementById("xScore").textContent = xWins;
+        document.getElementById("oScore").textContent = oWins;
+        document.getElementById("drawScore").textContent = draws;
+    }
+
+    function resetGame()
+    {
+        board = ["", "", "", "", "", "", "", "", ""];
+        currentPlayer = "X";
+        gameOver = false;
+
+        for (let i = 0; i < cells.length; i++)
+        {
+            cells[i].textContent = "";
+            cells[i].className = "cell";
+            cells[i].disabled = false;
+
+            cells[i].setAttribute(
+                "aria-label",
+                "Cell " + (i + 1) + ", empty"
+            );
+        }
+
+        message.textContent = "";
+        turn.textContent = "Player X's Turn";
+        turn.className = "x-color";
+    }
+
+    function resetScores()
+    {
+        xWins = 0;
+        oWins = 0;
+        draws = 0;
+
+        updateScores();
+        resetGame();
+    }
+</script>
+
+</body>
+</html>
